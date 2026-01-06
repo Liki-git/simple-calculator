@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Simple Calculator</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(120deg, #fde2e4, #f8c8dc);
+    font-family: Arial, sans-serif;
+}
+
+.calculator {
+    background: #fff1f3;
+    padding: 20px;
+    border-radius: 25px;
+    width: 260px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+}
+
+#display {
+    width: 100%;
+    height: 60px;
+    background: #fdebed;
+    border: none;
+    border-radius: 15px;
+    font-size: 28px;
+    text-align: right;
+    padding: 10px;
+    margin-bottom: 15px;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+button {
+    height: 50px;
+    border: none;
+    border-radius: 15px;
+    font-size: 18px;
+    cursor: pointer;
+    background: #f8c8dc;
+    box-shadow: inset -3px -3px 6px #ffffff,
+                inset 3px 3px 6px rgba(0,0,0,0.1);
+}
+
+.operator {
+    background: #f4a7bb;
+}
+
+.equal {
+    background: #f28ab2;
+    color: white;
+}
+
+.history-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.history-btn {
+    flex: 1;
+    background: #f4b6c2;
+}
+
+.clear-history-btn {
+    flex: 1;
+    background: #f28ab2;
+    color: white;
+}
+
+.history {
+    display: none;
+    margin-top: 10px;
+    max-height: 120px;
+    overflow-y: auto;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+    <input type="text" id="display" disabled>
+
+    <div class="buttons">
+        <button class="operator" onclick="clearDisplay()">AC</button>
+        <button class="operator" onclick="deleteLast()">DE</button>
+        <button class="operator" onclick="appendValue('%')">%</button>
+        <button class="operator" onclick="appendValue('/')">÷</button>
+
+        <button onclick="appendValue('7')">7</button>
+        <button onclick="appendValue('8')">8</button>
+        <button onclick="appendValue('9')">9</button>
+        <button class="operator" onclick="appendValue('*')">×</button>
+
+        <button onclick="appendValue('4')">4</button>
+        <button onclick="appendValue('5')">5</button>
+        <button onclick="appendValue('6')">6</button>
+        <button class="operator" onclick="appendValue('-')">−</button>
+
+        <button onclick="appendValue('1')">1</button>
+        <button onclick="appendValue('2')">2</button>
+        <button onclick="appendValue('3')">3</button>
+        <button class="operator" onclick="appendValue('+')">+</button>
+
+        <button onclick="appendValue('00')">00</button>
+        <button onclick="appendValue('0')">0</button>
+        <button onclick="appendValue('.')">.</button>
+        <button class="equal" onclick="calculate()">=</button>
+    </div>
+
+    <div class="history-buttons">
+        <button class="history-btn" onclick="toggleHistory()">History</button>
+        <button class="clear-history-btn" onclick="clearHistory()">Clear</button>
+    </div>
+
+    <div class="history" id="history"></div>
+</div>
+
+<script>
+const display = document.getElementById("display");
+const history = document.getElementById("history");
+
+let historyList = [];
+
+function appendValue(value) {
+    display.value += value;
+}
+
+function clearDisplay() {
+    display.value = "";
+}
+
+function deleteLast() {
+    display.value = display.value.slice(0, -1);
+}
+
+function calculate() {
+    try {
+        let result = eval(display.value);
+        historyList.push(display.value + " = " + result);
+        display.value = result;
+        updateHistory();
+    } catch {
+        
+    }
+}
+
+function toggleHistory() {
+    history.style.display =
+        history.style.display === "none" ? "block" : "none";
+}
+
+function updateHistory() {
+    history.innerHTML = "";
+    historyList.forEach(item => {
+        let p = document.createElement("p");
+        p.textContent = item;
+        history.appendChild(p);
+    });
+}
+
+function clearHistory() {
+    historyList = [];
+    history.innerHTML = "";
+}
+</script>
+
+</body>
+</html>
